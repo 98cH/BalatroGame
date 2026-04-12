@@ -1,27 +1,25 @@
 using System.Collections.Generic;
-using System.Linq;
 
 namespace BalatroProject
 {
     public class PlayerHand
     {
-        private List<CardBase> hand;
-        private int MaxCards;
-        private List<int> SelectedIndexes;
+        private List<Card> hand = new List<Card>();
+        private List<int> selectedIndexes = new List<int>();
+
+        public int MaxCards { get; }
 
         public PlayerHand(int maxCards)
         {
-            hand = new List<CardBase>();
             MaxCards = maxCards;
-            SelectedIndexes = new List<int>();
         }
 
-        public List<CardBase> CardsInHand => hand;
-        public List<int> SelectedCards => SelectedIndexes;
+        public List<Card> CardsInHand => hand;
 
         public void DrawFromDeck(Deck deck)
         {
             hand.Clear();
+            selectedIndexes.Clear();
 
             for (int i = 0; i < MaxCards; i++)
             {
@@ -31,30 +29,57 @@ namespace BalatroProject
             }
         }
 
+        public void DrawHand(Deck deck)
+        {
+            DrawFromDeck(deck);
+        }
+
         public void SelectCard(int index)
         {
-            if (index < 0 || index >= hand.Count) return;
+            if (index < 0 || index >= hand.Count)
+                return;
 
-            if (SelectedIndexes.Contains(index))
-                SelectedIndexes.Remove(index);
+            if (selectedIndexes.Contains(index))
+                selectedIndexes.Remove(index);
             else
-                SelectedIndexes.Add(index);
+                selectedIndexes.Add(index);
         }
 
         public void DeselectCard(int index)
         {
-            SelectedIndexes.Remove(index);
+            if (selectedIndexes.Contains(index))
+                selectedIndexes.Remove(index);
         }
 
-        public List<CardBase> GetSelected()
+        public bool IsSelected(int index)
         {
-            return hand.Where((c, i) => SelectedIndexes.Contains(i)).ToList();
+            return selectedIndexes.Contains(index);
+        }
+
+        public List<Card> GetSelectedCards()
+        {
+            var selected = new List<Card>();
+
+            foreach (var i in selectedIndexes)
+                selected.Add(hand[i]);
+
+            return selected;
         }
 
         public void RemoveSelected()
         {
-            hand = hand.Where((c, i) => !SelectedIndexes.Contains(i)).ToList();
-            SelectedIndexes.Clear();
+            selectedIndexes.Sort();
+            selectedIndexes.Reverse();
+
+            foreach (var i in selectedIndexes)
+                hand.RemoveAt(i);
+
+            selectedIndexes.Clear();
+        }
+
+        public void ClearSelection()
+        {
+            selectedIndexes.Clear();
         }
     }
 }
