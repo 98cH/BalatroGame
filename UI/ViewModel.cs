@@ -43,15 +43,13 @@ namespace BalatroProject
 
         private void StartGame()
         {
-            model.Deck.Reset();
-            model.PlayerHand.DrawFromDeck(model.Deck);
+            gameEngine.StartGame();
         }
 
         private void ResetGame()
         {
             gameEngine.Reset();
             model = gameEngine.GetModel();
-            StartGame();
         }
 
         private void ShowGameOver()
@@ -76,6 +74,8 @@ namespace BalatroProject
             Console.WriteLine("Selecteer kaarten (1-5)");
             Console.WriteLine("Typ opnieuw om te deselecteren");
             Console.WriteLine("Druk S + Enter om te spelen");
+            Console.WriteLine("Druk Q + Enter om te stoppen");
+            Console.WriteLine("Druk N + Enter voor nieuwe hand");
 
             for (int i = 0; i < hand.Count; i++)
             {
@@ -91,7 +91,20 @@ namespace BalatroProject
             if (string.IsNullOrEmpty(input))
                 return;
 
-            if (input.ToLower() == "s")
+            input = input.ToLower();
+
+            if (input == "n")
+            {
+                model.PlayerHand.DrawFromDeck(model.Deck);
+                return;
+            }
+
+            if (input == "q")
+            {
+                Environment.Exit(0);
+            }
+
+            if (input == "s")
             {
                 var result = gameEngine.PlayRound();
 

@@ -6,11 +6,6 @@
         {
         }
 
-        public override int GetScore()
-        {
-            return base.GetScore() + 10;
-        }
-
         public override string GetDisplay()
         {
             return base.GetDisplay() + " (Bonus)";

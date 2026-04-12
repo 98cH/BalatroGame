@@ -6,11 +6,6 @@
         {
         }
 
-        public int GetMultiplier()
-        {
-            return 2;
-        }
-
         public override string GetDisplay()
         {
             return base.GetDisplay() + " (Glass)";

@@ -50,10 +50,11 @@ namespace BalatroProject
                 return new BonusCard(value, suit);
             else if (roll < 12)
                 return new ExtraCard(value, suit);
+            else if (roll < 15) 
+                return new SteelCard(value, suit);
             else
                 return new Card(value, suit);
         }
-
         public void Shuffle()
         {
             cards = cards.OrderBy(x => random.Next()).ToList();
@@ -62,7 +63,7 @@ namespace BalatroProject
         public CardBase TakeCard()
         {
             if (cards.Count == 0)
-                return null;
+                return null; 
 
             var card = cards[0];
             cards.RemoveAt(0);

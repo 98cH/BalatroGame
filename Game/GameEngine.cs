@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 
 namespace BalatroProject
 {
@@ -19,16 +20,38 @@ namespace BalatroProject
             Rounds = 0;
         }
 
+        public void StartGame()
+        {
+            model.Deck.Reset();
+            model.Deck.Shuffle();
+
+            model.PlayerHand = new PlayerHand(5);
+            model.PlayerHand.DrawFromDeck(model.Deck);
+        }
+
         public (int score, HandType handType) PlayRound()
         {
             List<CardBase> selected = model.PlayerHand.GetSelected();
+            var allCards = model.PlayerHand.CardsInHand.Cast<CardBase>().ToList();
 
             if (selected.Count == 0)
                 return (0, HandType.None);
 
             var result = evaluator.Evaluate(selected);
 
-            var score = calculator.CalculateScore(selected, result.handType);
+            int score = calculator.CalculateScore(selected, result.handType);
+
+            double steelMultiplier = 1.0;
+
+            foreach (var card in allCards)
+            {
+                if (!selected.Contains(card) && card is SteelCard)
+                {
+                    steelMultiplier *= 1.5;
+                }
+            }
+
+            score = (int)(score * steelMultiplier);
 
             TotalScore += score;
             Rounds++;
@@ -49,11 +72,7 @@ namespace BalatroProject
             TotalScore = 0;
             Rounds = 0;
 
-            model.Deck.Reset();
-            model.Deck.Shuffle();
-
-            model.PlayerHand = new PlayerHand(5);
-            model.PlayerHand.DrawFromDeck(model.Deck);
+            StartGame();
         }
 
         public Model GetModel()
