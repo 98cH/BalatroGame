@@ -5,6 +5,8 @@ namespace BalatroProject
     public class GameEngine
     {
         private Model model;
+        private HandEvaluator evaluator = new HandEvaluator();
+        private ScoreCalculator calculator = new ScoreCalculator();
 
         public int TotalScore { get; private set; }
         public int Rounds { get; private set; }
@@ -19,15 +21,14 @@ namespace BalatroProject
 
         public (int score, HandType handType) PlayRound()
         {
-            var selected = model.PlayerHand.GetSelected();
+            List<CardBase> selected = model.PlayerHand.GetSelected();
 
             if (selected.Count == 0)
                 return (0, HandType.None);
 
-            var evaluator = new HandEvaluator();
             var result = evaluator.Evaluate(selected);
 
-            var score = new ScoreCalculator().CalculateScore(selected, result.handType);
+            var score = calculator.CalculateScore(selected, result.handType);
 
             TotalScore += score;
             Rounds++;

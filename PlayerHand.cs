@@ -5,29 +5,29 @@ namespace BalatroProject
 {
     public class PlayerHand
     {
-        private List<ICard> hand;
+        private List<CardBase> hand;
         private int MaxCards;
         private List<int> SelectedIndexes;
 
         public PlayerHand(int maxCards)
         {
-            hand = new List<ICard>();
+            hand = new List<CardBase>();
             MaxCards = maxCards;
             SelectedIndexes = new List<int>();
         }
 
-        public List<ICard> CardsInHand => hand;
+        public List<CardBase> CardsInHand => hand;
         public List<int> SelectedCards => SelectedIndexes;
 
         public void DrawFromDeck(Deck deck)
         {
-            CardsInHand.Clear(); 
+            hand.Clear();
 
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < MaxCards; i++)
             {
                 var card = deck.TakeCard();
                 if (card != null)
-                    CardsInHand.Add(card);
+                    hand.Add(card);
             }
         }
 
@@ -46,7 +46,7 @@ namespace BalatroProject
             SelectedIndexes.Remove(index);
         }
 
-        public List<ICard> GetSelected()
+        public List<CardBase> GetSelected()
         {
             return hand.Where((c, i) => SelectedIndexes.Contains(i)).ToList();
         }

@@ -5,11 +5,14 @@ namespace BalatroProject
 {
     public class PairCombination : ICombination
     {
-        public string Name => "Pair";
-
-        public bool IsMatch(List<ICard> cards)
+        public bool IsMatch(List<CardBase> cards)
         {
-            return cards.GroupBy(c => c.Value).Any(g => g.Count() == 2);
+            return cards.GroupBy(c => c.Value).Any(g => g.Count() >= 2);
+        }
+
+        public HandType GetHandType()
+        {
+            return HandType.Pair;
         }
     }
 }
